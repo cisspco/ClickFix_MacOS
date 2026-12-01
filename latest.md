@@ -1,9 +1,9 @@
-# MacSync Stealer (ClickFix macOS) Snapshot — 2026-11-30 UTC
+# MacSync Stealer (ClickFix macOS) Snapshot — 2026-12-01 UTC
 
 ## 수집 상태
 - 지정 출처 접근성: Microsoft — fetched, ThreatFox — blocked, Beelzebub — blocked
 - 추가 페치 성공: 없음
-- 추가 페치 차단: www.rapid7.com(재시도), www.notebookcheck.net, www.trendmicro.com, cert.gov.az, www.ahnlab.com (5건, 전부 DNS 조회 실패; notebookcheck.net·trendmicro.com·cert.gov.az·ahnlab.com은 금일 신규 시도)
+- 추가 페치 차단: www.huntress.com(재시도), techcommunity.microsoft.com(재시도), www.cisecurity.org(재시도), www.cloudsek.com(재시도), gbhackers.com(재시도) — 5건, 전부 DNS 조회 실패, 전부 기존에 이미 차단으로 확인된 도메인
 - seed: 9 / 검증: 31(도메인) + 행위·URI 패턴 다수 / 미검증: 15(도메인) + 2(IP) + 5(해시)
 
 ## 캐페인 개요
@@ -37,7 +37,7 @@
 - 신규 해시: 없음
 - 승격(미검증→검증): 없음
 - 폐기(sinkhole/takedown): 없음
-- 신규 보고서: 없음 — Microsoft(2026-08-18) 원문 46일 연속 안정(도메인 31건, URI/HTTP 패턴 100% 동일). ThreatFox·Beelzebub 46일 연속 DNS 조회 실패(차단). 금일 신규 시도한 Notebookcheck·Trend Micro·CERT 아제르바이잔·Ahnlab(4건, 기존에 미검증으로만 언급되던 출처)과 재시도한 Rapid7(1건) 모두 DNS 조회 실패로 원문 미확보 — 기존 미검증 서술에 대한 1차 확인/반증 모두 불가, 조용한 날(quiet day).
+- 신규 보고서: 없음 — Microsoft(2026-08-18) 원문 47일 연속 안정(도메인 31건, URI/HTTP 패턴 100% 동일). ThreatFox·Beelzebub 47일 연속 DNS 조회 실패(차단). 금일 신규/재시도한 Huntress·techcommunity.microsoft.com·CISecurity·CloudSEK·gbhackers(5건) 모두 DNS 조회 실패로 원문 미확보 — 조용한 날(quiet day).
 
 ## 대응 권고 (참고 — 고정 내용, 자문 내용이 바뀔 때만 갱신)
 - 감염 의심 단말 네트워크 격리
