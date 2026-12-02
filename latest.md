@@ -1,9 +1,9 @@
-# MacSync Stealer (ClickFix macOS) Snapshot — 2026-12-01 UTC
+# MacSync Stealer (ClickFix macOS) Snapshot — 2026-12-02 UTC
 
 ## 수집 상태
 - 지정 출처 접근성: Microsoft — fetched, ThreatFox — blocked, Beelzebub — blocked
 - 추가 페치 성공: 없음
-- 추가 페치 차단: www.huntress.com(재시도), techcommunity.microsoft.com(재시도), www.cisecurity.org(재시도), www.cloudsek.com(재시도), gbhackers.com(재시도) — 5건, 전부 DNS 조회 실패, 전부 기존에 이미 차단으로 확인된 도메인
+- 추가 페치 차단: www.rapid7.com, socprime.com, www.ahnlab.com, www.scworld.com, www.notebookcheck.net — 5건 신규 시도, 전부 DNS 조회 실패(세션 네트워크 정책 밖)
 - seed: 9 / 검증: 31(도메인) + 행위·URI 패턴 다수 / 미검증: 15(도메인) + 2(IP) + 5(해시)
 
 ## 캐페인 개요
@@ -19,7 +19,7 @@
 
 ## 공격자 인프라 — 가짜 설치/C2 (차단 대상) (31)
 - aihealthring[.]com ~ wvaeagent[.]com 등 31건(Microsoft 2026-08-18, C2/피벗 인프라) — verified
-- (전체 목록은 `blocklists/domains.txt` 참조. Microsoft 원문은 해당 도메인을 가짜 Claude 설치 전용 페이지로 명시하지 않으며, 행동 피벗으로 연결된 MacSync C2 인프라라고만 설명함 — 가짜 Claude 설치 페이지와의 직접 연결은 Rescana/Zscaler/Push Security/Bitdefender/Rapid7/SOC Prime 등 별도의, 대부분 차단된 출처에 의존)
+- (전체 목록은 `blocklists/domains.txt` 참조. Microsoft 원문은 해당 도메인을 가짜 Claude 설치 전용 페이지로 명시하지 않으며, 행동 피벗으로 연결된 MacSync C2 인프라라고만 설명함 — 가짜 Claude 설치 페이지와의 직접 연결은 Huntress/Rapid7/Rescana/Zscaler/Push Security/Bitdefender/SOC Prime 등 별도의, 대부분 차단된 출처에 의존)
 
 ## 파일 해시 (5)
 ### SHA-256
@@ -30,14 +30,14 @@
 - bd348a40261aa2d95566ccdc4e6f304ff25aa97d34e5c713c77c937583ad04f0 — MacSync Stealer v1.1.2 드로퍼(build tag "claude1") — unverified
 
 ## 호스트 IOC · 행위 (누적)
-`host-iocs.md` 참조 (경로/명령/C2 URI 패턴, 대응 권고 포함). 금일은 신규 세부사항 없음 — Microsoft 원문 재페치 결과 기존 기록과 100% 동일.
+`host-iocs.md` 참조 (경로/명령/C2 URI 패턴, 대응 권고 포함). 금일 Huntress "macsyncs-new-infection-chain"(Finder 위장 백도어·LaunchAgent·.zshrc·Git hooks 지속성 서술)의 출처 도메인을 gbhackers.com로 특정했으나 역시 차단되어 미검증 상태 유지 — 세부는 `host-iocs.md` 참조.
 
 ## 이번 실행 변경사항
 - 신규 인프라: 없음
 - 신규 해시: 없음
 - 승격(미검증→검증): 없음
 - 폐기(sinkhole/takedown): 없음
-- 신규 보고서: 없음 — Microsoft(2026-08-18) 원문 47일 연속 안정(도메인 31건, URI/HTTP 패턴 100% 동일). ThreatFox·Beelzebub 47일 연속 DNS 조회 실패(차단). 금일 신규/재시도한 Huntress·techcommunity.microsoft.com·CISecurity·CloudSEK·gbhackers(5건) 모두 DNS 조회 실패로 원문 미확보 — 조용한 날(quiet day).
+- 신규 보고서: 없음 — Microsoft(2026-08-18) 원문 48일 연속 안정(도메인 31건, URI/HTTP 패턴 100% 동일). ThreatFox·Beelzebub 48일 연속 DNS 조회 실패(차단). 검색으로 발견한 신규 후보 출처 5건(Rapid7, SOC Prime, AhnLab, SC World, Notebookcheck) 전부 DNS 조회 실패로 원문 미확보 — 조용한 날(quiet day).
 
 ## 대응 권고 (참고 — 고정 내용, 자문 내용이 바뀔 때만 갱신)
 - 감염 의심 단말 네트워크 격리
