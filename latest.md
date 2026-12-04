@@ -1,9 +1,9 @@
-# MacSync Stealer (ClickFix macOS) Snapshot — 2026-12-03 UTC
+# MacSync Stealer (ClickFix macOS) Snapshot — 2026-12-04 UTC
 
 ## 수집 상태
 - 지정 출처 접근성: Microsoft — fetched, ThreatFox — blocked, Beelzebub — blocked
 - 추가 페치 성공: 없음
-- 추가 페치 차단: www.huntress.com, www.cisecurity.org, www.cloudsek.com, gbhackers.com, www.seqrite.com — 5건 전부 DNS 조회 실패(세션 네트워크 정책 밖, 기존에 이미 차단으로 확인된 도메인)
+- 추가 페치 차단: www.bitdefender.com, www.rapid7.com, www.sophos.com, techcommunity.microsoft.com, www.malwarebytes.com — 5건 전부 DNS 조회 실패(세션 네트워크 정책 밖)
 - seed: 9 / 검증: 31(도메인) + 행위·URI 패턴 다수 / 미검증: 15(도메인) + 2(IP) + 5(해시)
 
 ## 캐페인 개요
@@ -30,14 +30,14 @@
 - bd348a40261aa2d95566ccdc4e6f304ff25aa97d34e5c713c77c937583ad04f0 — MacSync Stealer v1.1.2 드로퍼(build tag "claude1") — unverified
 
 ## 호스트 IOC · 행위 (누적)
-`host-iocs.md` 참조 (경로/명령/C2 URI 패턴, 대응 권고 포함). 신규 항목 없음 — 금일은 Microsoft 1차 출처 안정성 재확인(49일 연속) 및 신규 시도 5건(Huntress, CISecurity, CloudSek, gbhackers, Seqrite) 전부 DNS 차단 재확인뿐.
+`host-iocs.md` 참조 (경로/명령/C2 URI 패턴, 대응 권고 포함). 신규 항목 없음 — 금일은 Microsoft 1차 출처 안정성 재확인(50일 연속) 및 신규 시도 5건(Bitdefender, Rapid7, Sophos, Microsoft TechCommunity, Malwarebytes) 전부 DNS 차단으로 종료.
 
 ## 이번 실행 변경사항
 - 신규 인프라: 없음
 - 신규 해시: 없음
 - 승격(미검증→검증): 없음
 - 폐기(sinkhole/takedown): 없음
-- 신규 보고서: 없음 — Microsoft(2026-08-18) 원문 49일 연속 안정(도메인 31건, URI/HTTP 패턴 100% 동일). ThreatFox·Beelzebub 49일 연속 DNS 조회 실패(차단). 신규로 시도한 Huntress·CISecurity·CloudSek·gbhackers·Seqrite 5건도 전부 DNS 조회 실패(기존에 이미 차단 확인된 도메인) — 조용한 날(quiet day).
+- 신규 보고서: 없음 — Microsoft(2026-08-18) 원문 50일 연속 안정(도메인 31건, URI/HTTP 패턴 100% 동일). ThreatFox·Beelzebub 50일 연속 DNS 조회 실패(차단). 신규로 시도한 Bitdefender·Rapid7·Sophos·Microsoft TechCommunity·Malwarebytes 5건도 전부 DNS 조회 실패(세션 네트워크 정책 밖) — 조용한 날(quiet day).
 
 ## 대응 권고 (참고 — 고정 내용, 자문 내용이 바뀔 때만 갱신)
 - 감염 의심 단말 네트워크 격리
