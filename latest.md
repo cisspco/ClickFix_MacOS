@@ -1,13 +1,13 @@
-# MacSync Stealer (ClickFix macOS) Snapshot — 2026-12-04 UTC
+# MacSync Stealer (ClickFix macOS) Snapshot — 2026-12-05 UTC
 
 ## 수집 상태
 - 지정 출처 접근성: Microsoft — fetched, ThreatFox — blocked, Beelzebub — blocked
 - 추가 페치 성공: 없음
-- 추가 페치 차단: www.bitdefender.com, www.rapid7.com, www.sophos.com, techcommunity.microsoft.com, www.malwarebytes.com — 5건 전부 DNS 조회 실패(세션 네트워크 정책 밖)
+- 추가 페치 차단: www.huntress.com, www.cisecurity.org, gbhackers.com, www.cloudsek.com, www.ahnlab.com — 5건 전부 DNS 조회 실패(세션 네트워크 정책 밖)
 - seed: 9 / 검증: 31(도메인) + 행위·URI 패턴 다수 / 미검증: 15(도메인) + 2(IP) + 5(해시)
 
 ## 캐페인 개요
-가짜 Claude Desktop/Claude Code 설치 페이지(검색광고)를 통한 ClickFix 기법으로 사용자가 터미널에 명령을 직접 붙여넣게 유도하고, 아키텍처에 맞는 악성 Mach-O를 다운로드·실행. MacSync 모듈이 Chromium계·Firefox·Safari 쿠키·프로파일을 수집해 외부로 유출. 탈취된 세션 쿠키로 기존 로그인 재사용 가능.
+가짜 Claude Desktop/Claude Code 설치 페이지(검색광고)를 통한 ClickFix 기법으로 사용자가 터미널에 명령을 직접 붙여넣게 유도하고, 아키텍처에 맞는 악성 Mach-O를 다운로드·실행. MacSync 모듈이 Chromium계·Firefox·Safari 쿠키·프로파일을 수집해 외부로 유출. 탈취된 세션 쿠키로 기존 로그인 재사용 가능. (참고 — 검색 스니펫 수준, 원문 미확인: Trend Micro는 공격자가 claude.ai 자체의 공유 채팅(shared chat) 기능을 악용해 신뢰된 정식 도메인 위에 유인 콘텐츠를 호스팅하는 변형도 보고함 — 이는 claude.ai가 공격자 인프라가 되었다는 의미가 아니라 정식 서비스 기능이 남용된 것으로, 본 저장소는 이런 경우에도 claude.ai를 차단 대상에 포함하지 않음)
 
 ## 공격 체인
 1. 가짜 설치 페이지 유도 (검색광고) — Google/Bing 검색광고가 가짜 Claude Desktop/Claude Code 다운로드 페이지로 유도
@@ -30,14 +30,14 @@
 - bd348a40261aa2d95566ccdc4e6f304ff25aa97d34e5c713c77c937583ad04f0 — MacSync Stealer v1.1.2 드로퍼(build tag "claude1") — unverified
 
 ## 호스트 IOC · 행위 (누적)
-`host-iocs.md` 참조 (경로/명령/C2 URI 패턴, 대응 권고 포함). 신규 항목 없음 — 금일은 Microsoft 1차 출처 안정성 재확인(50일 연속) 및 신규 시도 5건(Bitdefender, Rapid7, Sophos, Microsoft TechCommunity, Malwarebytes) 전부 DNS 차단으로 종료.
+`host-iocs.md` 참조 (경로/명령/C2 URI 패턴, 대응 권고 포함). 신규 항목 없음 — 금일은 Microsoft 1차 출처 안정성 재확인(51일 연속) 및 신규 시도 5건(Huntress, CIS, GBHackers, CloudSek, AhnLab) 전부 DNS 차단으로 종료.
 
 ## 이번 실행 변경사항
 - 신규 인프라: 없음
 - 신규 해시: 없음
 - 승격(미검증→검증): 없음
 - 폐기(sinkhole/takedown): 없음
-- 신규 보고서: 없음 — Microsoft(2026-08-18) 원문 50일 연속 안정(도메인 31건, URI/HTTP 패턴 100% 동일). ThreatFox·Beelzebub 50일 연속 DNS 조회 실패(차단). 신규로 시도한 Bitdefender·Rapid7·Sophos·Microsoft TechCommunity·Malwarebytes 5건도 전부 DNS 조회 실패(세션 네트워크 정책 밖) — 조용한 날(quiet day).
+- 신규 보고서: 없음 — Microsoft(2026-08-18) 원문 51일 연속 안정(도메인 31건, URI/HTTP 패턴 100% 동일). ThreatFox·Beelzebub 51일 연속 DNS 조회 실패(차단). WebSearch로 확인한 Huntress("Fake Claude Install Guide Leads to MacSync Stealer and RAT"), CIS SLTT 권고, GBHackers("30+ rotating domains"), CloudSek(SEO 포이즈닝), AhnLab 5건 모두 원문 접근 시도 시 DNS 차단되어 스니펫 수준 확인만 가능 — 구체적 신규 도메인/해시 값은 스니펫에 없어 미검증 목록에도 추가하지 않음. 조용한 날(quiet day).
 
 ## 대응 권고 (참고 — 고정 내용, 자문 내용이 바뀔 때만 갱신)
 - 감염 의심 단말 네트워크 격리
@@ -91,4 +91,9 @@ wvaeagent.com
 - [Hunting MacSync Stealer Infrastructure Through Behavioral Pivots](https://www.microsoft.com/en-us/security/blog/2026/08/18/hunting-macsync-stealer-infrastructure-through-behavioral-pivots/) — 2026-08-18 — fetched
 - [ThreatFox IOC 1893641](https://threatfox.abuse.ch/ioc/1893641/) — n/a — blocked
 - [Beelzebub — MacSync Stealer fake Claude Code Google Ads](https://beelzebub.ai/blog/macsync-stealer-fake-claude-code-google-ads/) — n/a — blocked
+- [Huntress — Fake Claude Install Guide Leads to MacSync Stealer and RAT](https://www.huntress.com/blog/macsync-stealer-rat-reverse-engineering) — n/a — blocked (검색 스니펫만)
+- [CIS — MacSync Stealer Campaign Impacting U.S. SLTT macOS Users](https://www.cisecurity.org/insights/blog/macsync-stealer-campaign-impacting-us-sltt-macos-users) — n/a — blocked (검색 스니펫만)
+- [GBHackers — MacSync Stealer Uses 30+ Rotating Domains](https://gbhackers.com/macsync-stealer-uses-30-rotating-domains/amp/) — n/a — blocked (검색 스니펫만)
+- [CloudSek — MacSync Stealer SEO Poisoning and ClickFix-based macOS Malware Delivery Chain](https://www.cloudsek.com/blog/macsync-stealer-seo-poisoning-and-clickfix-based-macos-malware-delivery-chain) — n/a — blocked (검색 스니펫만)
+- [AhnLab — Fake Claude Download Sites Spreading Malware](https://www.ahnlab.com/en/contents/content-center/36141) — n/a — blocked (검색 스니펫만)
 - FSEC(금융보안원) 2026-09 보안 권고 — 2026-09 — seed(advisory)
