@@ -1,9 +1,9 @@
-# MacSync Stealer (ClickFix macOS) Snapshot — 2026-12-10 UTC
+# MacSync Stealer (ClickFix macOS) Snapshot — 2026-12-11 UTC
 
 ## 수집 상태
 - 지정 출처 접근성: Microsoft — fetched, ThreatFox — blocked, Beelzebub — blocked
 - 추가 페치 성공: 없음
-- 추가 페치 차단: www.kaspersky.com(신규 확인), www.cloudsek.com, techcommunity.microsoft.com — 3건 전부 DNS 조회 실패
+- 추가 페치 차단: www.csoonline.com — DNS 조회 실패(세션 네트워크 정책 밖, 신규 차단 확인)
 - seed: 9 / 검증: 31(도메인) + 행위·URI 패턴 다수 / 미검증: 15(도메인) + 2(IP) + 5(해시)
 
 ## 캐페인 개요
@@ -30,14 +30,14 @@
 - bd348a40261aa2d95566ccdc4e6f304ff25aa97d34e5c713c77c937583ad04f0 — MacSync Stealer v1.1.2 드로퍼(build tag "claude1") — unverified
 
 ## 호스트 IOC · 행위 (누적)
-`host-iocs.md` 참조 (경로/명령/C2 URI 패턴, 대응 권고 포함). 신규 항목 없음 — 금일은 Microsoft 1차 출처 안정성 재확인(56일 연속) 및 신규 시도 3건(www.kaspersky.com, www.cloudsek.com, techcommunity.microsoft.com) 전부 DNS 차단으로 종료. www.kaspersky.com은 2026-10-08에 특정했던 1차 출처 보도자료 URL을 이번에 처음 직접 시도해 차단으로 확인됨(신규 차단 도메인).
+`host-iocs.md` 참조 (경로/명령/C2 URI 패턴, 대응 권고 포함). 신규 항목 없음 — 금일은 Microsoft 1차 출처 안정성 재확인(57일 연속) 및 신규 시도 1건(www.csoonline.com, "쿠키 탈취로 공격자 통제 세션 전환" 관련 기사) DNS 차단으로 종료.
 
 ## 이번 실행 변경사항
 - 신규 인프라: 없음
 - 신규 해시: 없음
 - 승격(미검증→검증): 없음
 - 폐기(sinkhole/takedown): 없음
-- 신규 보고서: 없음 — Microsoft(2026-08-18) 원문 56일 연속 안정(도메인 31건, URI/HTTP 패턴 100% 동일 — `/curl/`, `/dynamic?txd=`, `/gate?buildtxd=`, PUT `--data-binary`, `api-key` 헤더, macOS User-Agent, `upload_id`/`chunk_index`/`total_chunks`, 스테이징 `/tmp/sync*`·`/tmp/osalogging.zip`). ThreatFox·Beelzebub 56일 연속 DNS 조회 실패(차단). 금일 신규 시도한 www.kaspersky.com(Kaspersky MacSync 신버전 보도자료), www.cloudsek.com(SEO 포이즈닝/ClickFix 전달 체인), techcommunity.microsoft.com(Microsoft 동일 리포트 재게시 URL) 3건 모두 DNS 차단으로 원문 미확보 — kaspersky.com은 오늘 처음으로 신규 차단 확인. WebSearch 5건(MacSync IOC 12월, ClickFix 가짜 Claude 설치, Mach-O 구글광고, cksyncd 지속성, 세션쿠키 탈취)에서도 기존 기록(Huntress/Rapid7/Bitdefender/CloudSek/CISecurity/Seqrite/GBHackers 30+ 회전 도메인(기존 검증 31건에 포함)/SOC Prime 회전 C2/Gen Digital claude.ai 자체 호스팅·SectopRAT/ClaudeDesktop.exe/Jamf CloudSyncD(지속성 미확립, 무관 패밀리)/Netskope AppleScript·AmnesiaStealer(무관 패밀리)/Sophos ChatGPT Atlas 유인·Cato Networks 가짜 OpenAI Codex(별개 사칭 대상)/malware-traffic-analysis.net 2025-12-23 샘플)의 재인용만 확인 — 신규로 확인된 것은 kaspersky.com 신규 차단 확인뿐이며 본 캠페인에 새로 귀속되는 도메인·IP·해시는 없음 — 조용한 날(quiet day), 56일 연속 안정.
+- 신규 보고서: 없음 — Microsoft(2026-08-18) 원문 57일 연속 안정(도메인 31건, URI/HTTP 패턴 100% 동일 — `/curl/`, `/dynamic?txd=`, `/gate?buildtxd=`, PUT `--data-binary`, `api-key` 헤더, macOS User-Agent, `upload_id`/`chunk_index`/`total_chunks`, 스테이징 `/tmp/sync*`·`/tmp/osalogging.zip`). ThreatFox·Beelzebub 57일 연속 DNS 조회 실패(차단). 금일 신규 시도한 www.csoonline.com(쿠키 탈취→공격자 통제 세션 전환 기사)도 DNS 차단으로 원문 미확보 — 신규 차단 도메인으로 기록. WebSearch 5건(MacSync IOC 12월, ClickFix 가짜 Claude 설치, Mach-O 구글광고, cksyncd 지속성, 세션쿠키 탈취)에서도 기존 기록(Huntress/Rapid7/Bitdefender/CloudSek/CISecurity/Seqrite/GBHackers 30+ 회전 도메인(기존 검증 31건에 포함)/SOC Prime 회전 C2/Gen Digital claude.ai 자체 호스팅·SectopRAT/ClaudeDesktop.exe/Jamf CloudSyncD(지속성 미확립, 무관 패밀리)/Netskope AppleScript·AmnesiaStealer(무관 패밀리)/Sophos ChatGPT Atlas 유인·Cato Networks 가짜 OpenAI Codex(별개 사칭 대상, AMOS 중첩)/malware-traffic-analysis.net 2025-12-23 샘플)의 재인용만 확인 — 신규로 확인된 것은 csoonline.com 신규 차단 확인뿐이며 본 캠페인에 새로 귀속되는 도메인·IP·해시는 없음 — 조용한 날(quiet day), 57일 연속 안정.
 
 ## 대응 권고 (참고 — 고정 내용, 자문 내용이 바뀔 때만 갱신)
 - 감염 의심 단말 네트워크 격리
@@ -91,7 +91,5 @@ wvaeagent.com
 - [Hunting MacSync Stealer Infrastructure Through Behavioral Pivots](https://www.microsoft.com/en-us/security/blog/2026/08/18/hunting-macsync-stealer-infrastructure-through-behavioral-pivots/) — 2026-08-18 — fetched
 - [ThreatFox IOC 1893641](https://threatfox.abuse.ch/ioc/1893641/) — n/a — blocked
 - [Beelzebub — MacSync Stealer fake Claude Code Google Ads](https://beelzebub.ai/blog/macsync-stealer-fake-claude-code-google-ads/) — n/a — blocked
-- [Kaspersky — press release, new MacSync version](https://www.kaspersky.com/about/press-releases/kaspersky-discovers-a-new-version-of-macsync-malware-stealing-credentials-and-crypto-from-macos-users) — n/a — blocked
-- [CloudSEK — MacSync Stealer SEO poisoning & ClickFix delivery chain](https://www.cloudsek.com/blog/macsync-stealer-seo-poisoning-and-clickfix-based-macos-malware-delivery-chain) — n/a — blocked
-- [Microsoft Tech Community — Hunting Infostealers, macOS Threats](https://techcommunity.microsoft.com/blog/microsoftsecurityexperts/hunting-infostealers---macos-threats/4494435) — n/a — blocked
+- [CSOonline — New macOS malware turns stolen browsers into attacker-controlled sessions](https://www.csoonline.com/article/4210464/new-macos-malware-turns-stolen-browsers-into-attacker-controlled-sessions.html) — n/a — blocked
 - FSEC(금융보안원) 2026-09 보안 권고 — 2026-09 — seed(advisory)
