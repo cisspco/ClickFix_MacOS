@@ -1,9 +1,9 @@
-# MacSync Stealer (ClickFix macOS) Snapshot — 2026-12-13 UTC
+# MacSync Stealer (ClickFix macOS) Snapshot — 2026-12-14 UTC
 
 ## 수집 상태
 - 지정 출처 접근성: Microsoft — fetched, ThreatFox — blocked, Beelzebub — blocked
 - 추가 페치 성공: 없음
-- 추가 페치 차단: www.trendmicro.com, cert.gov.az (둘 다 신규 차단 확인 — DNS 조회 실패)
+- 추가 페치 차단: www.malwarebytes.com, www.gendigital.com (둘 다 신규 시도 — DNS 조회 실패)
 - seed: 9 / 검증: 31(도메인) + 행위·URI 패턴 다수 / 미검증: 15(도메인) + 2(IP) + 5(해시)
 
 ## 캠페인 개요
@@ -30,14 +30,14 @@
 - bd348a40261aa2d95566ccdc4e6f304ff25aa97d34e5c713c77c937583ad04f0 — MacSync Stealer v1.1.2 드로퍼(build tag "claude1") — unverified
 
 ## 호스트 IOC · 행위 (누적)
-`host-iocs.md` 참조 (경로/명령/C2 URI 패턴, 대응 권고 포함). 신규 항목 없음 — 금일은 Microsoft 1차 출처 안정성 재확인(59일 연속) 및 신규 시도 2건(www.trendmicro.com — "claudeai 공유 채팅이 악성광고에 악용" 제목, cert.gov.az — 아제르바이잔 가짜 Claude AI 경보) 전부 DNS 차단으로 종료.
+`host-iocs.md` 참조 (경로/명령/C2 URI 패턴, 대응 권고 포함). 신규 항목 없음 — 금일은 Microsoft 1차 출처 안정성 재확인(60일 연속) 및 신규 시도 2건(www.malwarebytes.com — "Fake Claude search results lure Mac users into ClickFix attack", www.gendigital.com — Gen Digital claude.ai 자체 호스팅 보도) 전부 DNS 차단으로 종료.
 
 ## 이번 실행 변경사항
 - 신규 인프라: 없음
 - 신규 해시: 없음
 - 승격(미검증→검증): 없음
 - 폐기(sinkhole/takedown): 없음
-- 신규 보고서: 없음 — Microsoft(2026-08-18) 원문 59일 연속 안정(도메인 31건, URI/HTTP 패턴 100% 동일 — `/curl/`, `/dynamic?txd=`, `/gate?buildtxd=`, PUT `--data-binary`, `api-key` 헤더, macOS User-Agent, `upload_id`/`chunk_index`/`total_chunks`, 스테이징 `/tmp/sync*`·`/tmp/osalogging.zip`). ThreatFox·Beelzebub 59일 연속 DNS 조회 실패(차단). 금일 신규 시도한 www.trendmicro.com(claude.ai 공유 채팅 악성광고 악용 — 제목상 본 캠페인과 Claude 사칭 각도가 겹칠 가능성이 있어 우선 시도)과 cert.gov.az(가짜 Claude AI 앱 경보, 2026-11-26 이후 처음 직접 시도) 모두 DNS 차단으로 원문 미확보. WebSearch 5건(MacSync IOC 12월, ClickFix 가짜 Claude 설치, Mach-O 구글광고, cksyncd 지속성, 세션쿠키 탈취)에서도 기존 기록(Huntress MacSync Stealer/RAT 리버스엔지니어링, CISecurity SLTT, GBHackers 30+ 회전 도메인, SOC Prime 회전 C2 및 MacOS Stealers 종합 게시글, Rapid7/Bitdefender/CloudSek/Trend Micro/Malwarebytes/Ahnlab/Notebookcheck/Seqrite 가짜 Claude 설치 페이지 재인용, CERT 아제르바이잔(MacSync v1.1.2, build tag "claude1" — 기존 미검증 해시 항목과 일치), Jamf CloudSyncD(지속성 미확립, 무관 패밀리), Netskope AppleScript·AmnesiaStealer(무관 패밀리), Sophos ChatGPT Atlas 유인 3캠페인·Cato Networks 가짜 OpenAI Codex(별개 사칭 대상, AMOS 중첩))의 재인용만 확인 — 신규로 확인된 것은 없으며 본 캠페인에 새로 귀속되는 도메인·IP·해시는 없음 — 조용한 날(quiet day), 59일 연속 안정.
+- 신규 보고서: 없음 — Microsoft(2026-08-18) 원문 60일 연속 안정(도메인 31건, URI/HTTP 패턴 100% 동일 — `/curl/`, `/dynamic?txd=`, `/gate?buildtxd=`, PUT `--data-binary`, `api-key` 헤더, macOS User-Agent, `upload_id`/`chunk_index`/`total_chunks`, 스테이징 `/tmp/sync*`·`/tmp/osalogging.zip`). ThreatFox·Beelzebub 60일 연속 DNS 조회 실패(차단). 금일 신규 시도한 www.malwarebytes.com(2026-05 "Fake Claude search results lure Mac users into ClickFix attack" 1차 출처 시도)과 www.gendigital.com(claude.ai 자체 호스팅/SectopRAT 보도의 1차 출처 추정 시도) 모두 DNS 차단으로 원문 미확보 — 신규 차단 도메인 목록에 추가. WebSearch 5건(MacSync IOC 12월, ClickFix 가짜 Claude 설치, Mach-O 구글광고, cksyncd 지속성, 세션쿠키 탈취)에서도 기존 기록(Huntress MacSync Stealer/RAT 리버스엔지니어링, CISecurity SLTT, GBHackers 30+ 회전 도메인, SOC Prime 회전 C2 및 MacOS Stealers 종합 게시글, Rapid7/Bitdefender/CloudSek/Trend Micro/Malwarebytes/Ahnlab/Notebookcheck/Seqrite 가짜 Claude 설치 페이지 재인용, Jamf CloudSyncD(지속성 미확립, 무관 패밀리), Netskope AppleScript·AmnesiaStealer(무관 패밀리), Sophos ChatGPT Atlas 유인 3캠페인·Cato Networks 가짜 OpenAI Codex(별개 사칭 대상, AMOS 중첩))의 재인용만 확인 — 신규로 확인된 것은 없으며 본 캠페인에 새로 귀속되는 도메인·IP·해시는 없음 — 조용한 날(quiet day), 60일 연속 안정.
 
 ## 대응 권고 (참고 — 고정 내용, 자문 내용이 바뀔 때만 갱신)
 - 감염 의심 단말 네트워크 격리
@@ -91,6 +91,6 @@ wvaeagent.com
 - [Hunting MacSync Stealer Infrastructure Through Behavioral Pivots](https://www.microsoft.com/en-us/security/blog/2026/08/18/hunting-macsync-stealer-infrastructure-through-behavioral-pivots/) — 2026-08-18 — fetched
 - [ThreatFox IOC 1893641](https://threatfox.abuse.ch/ioc/1893641/) — n/a — blocked
 - [Beelzebub — MacSync Stealer fake Claude Code Google Ads](https://beelzebub.ai/blog/macsync-stealer-fake-claude-code-google-ads/) — n/a — blocked
-- [Trend Micro — claude.ai shared chat abused in malvertising](https://www.trendmicro.com/en/research/26/f/claudeai-shared-chat-abused-in-malvertising.html) — n/a — blocked
-- [CERT.az — Warning for Mac users: fake Claude AI application targets user information](https://cert.gov.az/en/news/warning-for-mac-users-fake-claude-ai-application-targets-user-information) — n/a — blocked
+- [Malwarebytes — Fake Claude search results lure Mac users into ClickFix attack](https://www.malwarebytes.com/blog/news/2026/05/fake-claude-search-results-lure-mac-users-into-clickfix-attack) — n/a — blocked
+- [Gen Digital — fake Claude AI app blog](https://www.gendigital.com/blog/news/innovation/fake-claude-ai-app) — n/a — blocked
 - FSEC(금융보안원) 2026-09 보안 권고 — 2026-09 — seed(advisory)
