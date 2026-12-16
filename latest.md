@@ -1,9 +1,9 @@
-# MacSync Stealer (ClickFix macOS) Snapshot — 2026-12-15
+# MacSync Stealer (ClickFix macOS) Snapshot — 2026-12-16
 
 ## 수집 상태
 - 지정 출처 접근성: Microsoft — fetched, ThreatFox — blocked, Beelzebub — blocked
 - 추가 페치 성공: 없음
-- 추가 페치 차단: 9to5mac.com, www.notebookcheck.net, www.ahnlab.com (threatfox.abuse.ch, beelzebub.ai 포함)
+- 추가 페치 차단: www.cloudsek.com, techcommunity.microsoft.com, www.trendmicro.com, www.cisecurity.org, www.scworld.com (threatfox.abuse.ch, beelzebub.ai 포함)
 - seed: 9 / 검증: 31 (도메인) + 다수 행위 패턴 / 미검증: 15 (도메인) + 2 (IP) + 5 (해시) + 다수 서술형 항목
 
 ## 캐페인 개요
@@ -65,14 +65,14 @@ agenticsora[.]com, arkypc[.]com, claude-desk-code[.]com, cladesktop-apps[.]com, 
 - bd348a40261aa2d95566ccdc4e6f304ff25aa97d34e5c713c77c937583ad04f0 — MacSync Stealer v1.1.2 드로퍼 (build tag "claude1") — ⚠️ (미검증)
 
 ## 호스트 IOC · 행위 (누적)
-전체 목록은 `host-iocs.md` 참조 (경로, 명령, C2 URI 패턴, 다수의 미검증 캠페인 서술 포함, 누적 275줄 이상).
+전체 목록은 `host-iocs.md` 참조 (경로, 명령, C2 URI 패턴, 다수의 미검증 캠페인 서술 포함, 누적 280줄 이상).
 
 ## 이번 실행 변경사항
 - 신규 인프라: 없음
 - 신규 해시: 없음
 - 승격(미검증→검증): 없음
 - 폐기(sinkhole/takedown): 없음
-- 신규 보고서: 없음 (Microsoft 원문 재확인만 성공, ThreatFox/Beelzebub/9to5mac.com/notebookcheck.net/ahnlab.com 모두 차단)
+- 신규 보고서: 없음 (Microsoft 원문 재확인만 성공 — 62일 연속 안정, 데이터 100% 동일. ThreatFox/Beelzebub/CloudSek/techcommunity.microsoft.com/Trend Micro/CISecurity/SC World 모두 차단. WebSearch에서 BleepingComputer "Fake Claude app promoted by Bing ads pushes SectopRAT malware" 제목 신규 확인 — Windows측 벡터로 추정되어 macOS IOC 미채택, 맥락 정보로만 기록)
 
 ## 대응 권고 (참고 — 고정 내용, 자문 내용이 바뀔 때만 갱신)
 - 감염 의심 단말 네트워크 격리
