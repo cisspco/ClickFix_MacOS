@@ -1,9 +1,9 @@
-# MacSync Stealer (ClickFix macOS) Snapshot — 2026-12-16
+# MacSync Stealer (ClickFix macOS) Snapshot — 2026-12-17 UTC
 
 ## 수집 상태
 - 지정 출처 접근성: Microsoft — fetched, ThreatFox — blocked, Beelzebub — blocked
 - 추가 페치 성공: 없음
-- 추가 페치 차단: www.cloudsek.com, techcommunity.microsoft.com, www.trendmicro.com, www.cisecurity.org, www.scworld.com (threatfox.abuse.ch, beelzebub.ai 포함)
+- 추가 페치 차단: www.huntress.com, www.cloudsek.com, gbhackers.com, www.bitdefender.com, techcommunity.microsoft.com (threatfox.abuse.ch, beelzebub.ai 포함)
 - seed: 9 / 검증: 31 (도메인) + 다수 행위 패턴 / 미검증: 15 (도메인) + 2 (IP) + 5 (해시) + 다수 서술형 항목
 
 ## 캐페인 개요
@@ -72,7 +72,7 @@ agenticsora[.]com, arkypc[.]com, claude-desk-code[.]com, cladesktop-apps[.]com, 
 - 신규 해시: 없음
 - 승격(미검증→검증): 없음
 - 폐기(sinkhole/takedown): 없음
-- 신규 보고서: 없음 (Microsoft 원문 재확인만 성공 — 62일 연속 안정, 데이터 100% 동일. ThreatFox/Beelzebub/CloudSek/techcommunity.microsoft.com/Trend Micro/CISecurity/SC World 모두 차단. WebSearch에서 BleepingComputer "Fake Claude app promoted by Bing ads pushes SectopRAT malware" 제목 신규 확인 — Windows측 벡터로 추정되어 macOS IOC 미채택, 맥락 정보로만 기록)
+- 신규 보고서: 없음 — Microsoft 원문 재확인만 성공(검증 도메인 31건·행동 패턴 100% 동일, 63일 연속 안정). ThreatFox·Beelzebub은 63일 연속 차단. 신규로 시도한 Huntress("Fake Claude Install Guide Leads to MacSync Stealer and RAT"), CloudSek("MacSync Stealer SEO poisoning and ClickFix based macOS malware delivery chain"), GBHackers("MacSync Stealer uses 30 rotating domains"), Bitdefender("Windows and macOS Malware Spreads via Fake Claude Code Google Ads"), Microsoft TechCommunity("Hunting Infostealers - macOS Threats") 5건 모두 DNS 조회 실패(프록시 차단)로 원문 미확보. WebSearch 5건에서도 기존에 이미 기록된 재보도(Jamf CloudSyncD, Netskope AppleScript stealer, Sophos ChatGPT/Codex 유인, Cato Networks AMOS 중첩 등 — 모두 본 캠페인과 다른 패밀리/유인)만 재확인됨 — 조용한 날.
 
 ## 대응 권고 (참고 — 고정 내용, 자문 내용이 바뀔 때만 갱신)
 - 감염 의심 단말 네트워크 격리

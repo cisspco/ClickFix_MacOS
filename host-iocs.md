@@ -26,6 +26,8 @@
 - curl 플래그 `-k`, `-s`, `--max-time 30` (C2/업로드 요청 시 사용) — verified (Microsoft, 2026-08-18; 2026-10-01 재페치 본문에서 직접 확인·승격)
 - API 키 공유 범위 — 정적 `api-key` 헤더 값이 **4개의 확인된 C2 도메인**에서 공유되고, 별도의 빌드 토큰은 배포마다 회전한다는 서술을 Microsoft 원문에서 직접 확인(기존 2026-09-11/10-12 SOC Prime 미검증 서술과 부합, 이번에 1차 출처로 승격) — verified (Microsoft, 2026-08-18; 2026-10-15 재페치 본문에서 직접 확인)
 
+- **Microsoft 1차 출처 63일 연속 안정성 재확인 (2026-12-17):** 재페치 결과 검증 도메인 31건 및 URI/HTTP 행동 패턴 100% 동일 — 신규 없음. ThreatFox·Beelzebub 63일 연속 DNS 차단. 신규 시도한 huntress.com, cloudsek.com, gbhackers.com, bitdefender.com, techcommunity.microsoft.com 5건도 모두 DNS 차단(기존에 이미 차단 이력 있던 도메인들) — 신규 기술 세부사항 없음, 조용한 날.
+
 ## 미검증 항목
 
 - API 키 `5190ef1733183a0dc63fb623357f56d6` — C2 인증(`api-key` 헤더) 값으로 추정. 언급한 원문(RST Cloud/Huntress 계열)이 프록시에 의해 차단되어 검색 스니펫으로만 확인됨 — ⚠️ (미검증)
