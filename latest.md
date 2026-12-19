@@ -1,9 +1,9 @@
-# MacSync Stealer (ClickFix macOS) Snapshot — 2026-12-18 UTC
+# MacSync Stealer (ClickFix macOS) Snapshot — 2026-12-19 UTC
 
 ## 수집 상태
 - 지정 출처 접근성: Microsoft — fetched, ThreatFox — blocked, Beelzebub — blocked
 - 추가 페치 성공: 없음
-- 추가 페치 차단: www.huntress.com, www.rapid7.com, www.bitdefender.com, gbhackers.com, www.cisecurity.org (모두 DNS 조회 실패 — 세션 네트워크 정책 밖, 기존에도 반복 차단 확인된 도메인들)
+- 추가 페치 차단: www.jamf.com, blog.kandji.io (모두 DNS 조회 실패 — 세션 네트워크 정책 밖, 신규 시도)
 - seed: 다수(파일경로 4 + 명령/행위 4) / 검증: 도메인 31 + 호스트/네트워크 패턴 다수 / 미검증: 도메인 15 + IP 2 + 해시 5 + 다수의 맥락 서술
 
 ## 캐페인 개요
@@ -18,7 +18,7 @@
 6. 외부 유출 · 세션 재사용 위험 — `/curl/`, `/dynamic?txd=`, `/gate?buildtxd=` URI 패턴 + PUT `--data-binary` + `api-key` 헤더로 청크 업로드 (verified, Microsoft 2026-08-18)
 
 ## 공격자 인프라 — 가짜 설치/C2 (차단 대상) (31)
-- aihealthring.com, cabinrentalsnc.com, chatbasedos.com, commercialroofingsd.com, dogtrainersgeorgia.com, fintelliganceai.com, homeinspectionsdelaware.com, intopython.com, lalandscapelighting.com, lumenagnet.com, marbellaresales.com, miamipcsupport.com, moldinspectiondayton.com, nailscanai.com, newjerseypetsitter.com, numericagent.com, oaklandwaterdamage.com, oklahomawarehousing.com, olympiapetemergency.com, peaecagent.com, plasmaticsystems.com, plethorawallet.com, premierrentalpurchase.com, ricewaterbeauty.com, rvieragent.com, sandiegotkd.com, secueragent.com, shiledagent.com, syracusefertilitycenter.com, vastbets.com, wvaeagent.com — 역할: MacSync Stealer C2/exfil 인프라 — 출처: Microsoft (verified, 2026-08-18, 64일 연속 재확인)
+- aihealthring.com, cabinrentalsnc.com, chatbasedos.com, commercialroofingsd.com, dogtrainersgeorgia.com, fintelliganceai.com, homeinspectionsdelaware.com, intopython.com, lalandscapelighting.com, lumenagnet.com, marbellaresales.com, miamipcsupport.com, moldinspectiondayton.com, nailscanai.com, newjerseypetsitter.com, numericagent.com, oaklandwaterdamage.com, oklahomawarehousing.com, olympiapetemergency.com, peaecagent.com, plasmaticsystems.com, plethorawallet.com, premierrentalpurchase.com, ricewaterbeauty.com, rvieragent.com, sandiegotkd.com, secueragent.com, shiledagent.com, syracusefertilitycenter.com, vastbets.com, wvaeagent.com — 역할: MacSync Stealer C2/exfil 인프라 — 출처: Microsoft (verified, 2026-08-18, 65일 연속 재확인)
 
 (신규 추가 없음 — 전체 목록은 `blocklists/domains.txt` 참조)
 
@@ -27,14 +27,14 @@
 - 변경 없음. 신규 해시 미확인.
 
 ## 호스트 IOC · 행위 (누적)
-- 변경 없음. 전체 목록은 `host-iocs.md` 참조 (seed 경로/명령 + Microsoft verified URI/HTTP 패턴 + 다수의 미검증 맥락 서술, 64일 연속 안정).
+- 변경 없음. 전체 목록은 `host-iocs.md` 참조 (seed 경로/명령 + Microsoft verified URI/HTTP 패턴 + 다수의 미검증 맥락 서술, 65일 연속 안정).
 
 ## 이번 실행 변경사항
 - 신규 인프라: 없음
 - 신규 해시: 없음
 - 승격(미검증→검증): 없음
 - 폐기(sinkhole/takedown): 없음
-- 신규 보고서: 없음 (Microsoft 1차 출처 64일 연속 동일 내용 재확인; ThreatFox·Beelzebub·Huntress·Rapid7·Bitdefender·GBHackers·CISecurity 모두 DNS 차단 지속)
+- 신규 보고서: 없음 (Microsoft 1차 출처 65일 연속 동일 내용 재확인; ThreatFox·Beelzebub·jamf.com·kandji.io 모두 DNS 차단)
 
 ## 대응 권고 (참고 — 고정 내용, 자문 내용이 바뀔 때만 갱신)
 - 감염 의심 단말 네트워크 격리
@@ -86,11 +86,8 @@ wvaeagent.com
 
 ## 출처
 - [Hunting MacSync Stealer infrastructure through behavioral pivots](https://www.microsoft.com/en-us/security/blog/2026/08/18/hunting-macsync-stealer-infrastructure-through-behavioral-pivots/) — 2026-08-18 — fetched
-- [ThreatFox IOC 1893641](https://threatfox.abuse.ch/ioc/1893641/) — — blocked (DNS, 64일 연속)
-- [Beelzebub — MacSync Stealer fake Claude Code Google Ads](https://beelzebub.ai/blog/macsync-stealer-fake-claude-code-google-ads/) — — blocked (DNS, 64일 연속)
-- [Huntress — Fake Claude Install Guide Leads to MacSync Stealer and RAT](https://www.huntress.com/blog/macsync-stealer-rat-reverse-engineering) — — blocked (DNS)
-- [Rapid7 — ClickFix Phishing Campaign Fake Claude Installer](https://www.rapid7.com/blog/post/ve-clickfix-phishing-campaign-fake-claude-installer/) — — blocked (DNS)
-- [Bitdefender — Windows and macOS Malware Spreads via Fake Claude Code Google Ads](https://www.bitdefender.com/en-us/blog/labs/fake-claude-code-google-ads-malware) — — blocked (DNS)
-- [GBHackers — MacSync Stealer Uses 30 Rotating Domains](https://gbhackers.com/macsync-stealer-uses-30-rotating-domains/amp/) — — blocked (DNS)
-- [CIS — MacSync Stealer Campaign Impacting U.S. SLTT macOS Users](https://www.cisecurity.org/insights/blog/macsync-stealer-campaign-impacting-us-sltt-macos-users) — — blocked (DNS)
+- [ThreatFox IOC 1893641](https://threatfox.abuse.ch/ioc/1893641/) — — blocked (DNS, 65일 연속)
+- [Beelzebub — MacSync Stealer fake Claude Code Google Ads](https://beelzebub.ai/blog/macsync-stealer-fake-claude-code-google-ads/) — — blocked (DNS, 65일 연속)
+- [Jamf — CloudSyncD: a two-stage macOS backdoor hidden in a fake Zoom installer](https://www.jamf.com/blog/cloudsyncd-macos-backdoor-fake-zoom-installer/) — — blocked (DNS, 신규 시도, 무관 패밀리 CloudSyncD 확인 목적)
+- [Kandji — Mac Malware Persistence: What It Is, How It's Achieved](https://blog.kandji.io/mac-malware-persistence) — — blocked (DNS, 신규 시도)
 - FSEC(금융보안원) 2026-09 보안 권고 — 2026-09 — seed(advisory)
