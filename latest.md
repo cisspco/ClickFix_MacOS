@@ -1,40 +1,72 @@
-# MacSync Stealer (ClickFix macOS) Snapshot — 2026-12-22 UTC
+# MacSync Stealer (ClickFix macOS) Snapshot — 2026-12-23 UTC
 
 ## 수집 상태
 - 지정 출처 접근성: Microsoft — fetched, ThreatFox — blocked, Beelzebub — blocked
 - 추가 페치 성공: 없음
-- 추가 페치 차단: www.huntress.com, gbhackers.com, www.cloudsek.com, www.cisecurity.org, techcommunity.microsoft.com (모두 DNS 조회 실패 — 전부 기존에 이미 차단 이력이 있던 도메인이라 신규 차단 도메인 목록 추가 없음)
-- seed: 다수(파일경로 4 + 명령/행위 4) / 검증: 도메인 31 + 호스트/네트워크 패턴 다수 / 미검증: 도메인 15 + IP 2 + 해시 5 + 다수의 맥락 서술
+- 추가 페치 차단: catonetworks.com, infosecurity-magazine.com (신규 시도, 둘 다 DNS 조회 실패)
+- seed: 다수(호스트 IOC/행위) / 검증: 31 도메인 + 다수 URI/HTTP 패턴 / 미검증: 15 도메인 · 2 IP · 5 해시
 
 ## 캐페인 개요
 가짜 Claude Desktop/Claude Code 설치 페이지(검색광고)를 통한 ClickFix 기법으로 사용자가 터미널에 명령을 직접 붙여넣게 유도하고, 아키텍처에 맞는 악성 Mach-O를 다운로드·실행. MacSync 모듈이 Chromium계·Firefox·Safari 쿠키·프로파일을 수집해 외부로 유출. 탈취된 세션 쿠키로 기존 로그인 재사용 가능.
 
 ## 공격 체인
-1. 가짜 설치 페이지 유도 (검색광고) — Google/Bing 스폰서 광고가 가짜 Claude Desktop/Claude Code 다운로드 페이지로 유도 (seed; "claude-desk-code[.]com" 등은 미검증)
-2. 터미널 명령 복사·붙여넣기 유도 — 정식 설치 명령처럼 보이나 "복사" 버튼이 악성 명령을 클립보드에 주입하는 사례 포함 (미검증 세부사항, T1204.004)
-3. Mach-O 다운로드 · Gatekeeper 우회 — `xattr -rd com.apple.quarantine` → `codesign --force --sign -` 애드혹 재서명 (seed)
-4. 지속성 (cksyncd) — `~/Library/Application Support/.com.apple.airport/cksyncd` 등 (seed; Finder 위장 LaunchAgent·`.zshrc`·Git hooks는 출처 불명확으로 미채택)
-5. 브라우저 정보 탈취 (MacSync) — Chromium계 `--user-data-dir=<...cksync...>` 프로파일 판독, Firefox·Safari 포함 (seed)
-6. 외부 유출 · 세션 재사용 위험 — `/curl/`, `/dynamic?txd=`, `/gate?buildtxd=` URI 패턴 + PUT `--data-binary` + `api-key` 헤더로 청크 업로드, 스테이징 `/tmp/sync*`·`/tmp/osalogging.zip` (verified, Microsoft 2026-08-18)
+1. 가짜 설치 페이지 유도 (검색광고) — Google 등 검색광고를 통해 가짜 Claude Desktop/Claude Code 설치 페이지로 유도
+2. 터미널 명령 복사·붙여넣기 유도 — ClickFix 기법(T1204.004)으로 피해자가 직접 터미널에 명령 붙여넣기
+3. Mach-O 다운로드 · Gatekeeper 우회 — 아키텍처에 맞는 Mach-O 바이너리 다운로드, `xattr -rd com.apple.quarantine` + `codesign --force --sign -`로 격리 속성 제거 후 애드혹 재서명
+4. 지속성 (cksyncd) — `~/Library/Application Support/.com.apple.airport/cksyncd` 등 위장 경로에 배치
+5. 브라우저 정보 탈취 (MacSync) — `--user-data-dir=<...cksync...>` Chromium 프로파일로 쿠키·세션 판독, Firefox·Safari 데이터도 수집
+6. 외부 유출 · 세션 재사용 위험 — `/gate?buildtxd=` 경로로 PUT `--data-binary` 청크 업로드(`upload_id`/`chunk_index`/`total_chunks`), 탈취된 세션 쿠키로 기존 로그인 재사용 가능
 
 ## 공격자 인프라 — 가짜 설치/C2 (차단 대상) (31)
-- aihealthring.com, cabinrentalsnc.com, chatbasedos.com, commercialroofingsd.com, dogtrainersgeorgia.com, fintelliganceai.com, homeinspectionsdelaware.com, intopython.com, lalandscapelighting.com, lumenagnet.com, marbellaresales.com, miamipcsupport.com, moldinspectiondayton.com, nailscanai.com, newjerseypetsitter.com, numericagent.com, oaklandwaterdamage.com, oklahomawarehousing.com, olympiapetemergency.com, peaecagent.com, plasmaticsystems.com, plethorawallet.com, premierrentalpurchase.com, ricewaterbeauty.com, rvieragent.com, sandiegotkd.com, secueragent.com, shiledagent.com, syracusefertilitycenter.com, vastbets.com, wvaeagent.com — 역할: MacSync Stealer C2/exfil 인프라 — 출처: Microsoft (verified, 2026-08-18, 68일 연속 재확인)
+- aihealthring[.]com — C2/exfil — verified (Microsoft, 2026-08-18)
+- cabinrentalsnc[.]com — C2/exfil — verified (Microsoft, 2026-08-18)
+- chatbasedos[.]com — C2/exfil — verified (Microsoft, 2026-08-18)
+- commercialroofingsd[.]com — C2/exfil — verified (Microsoft, 2026-08-18)
+- dogtrainersgeorgia[.]com — C2/exfil — verified (Microsoft, 2026-08-18)
+- fintelliganceai[.]com — C2/exfil — verified (Microsoft, 2026-08-18)
+- homeinspectionsdelaware[.]com — C2/exfil — verified (Microsoft, 2026-08-18)
+- intopython[.]com — C2/exfil — verified (Microsoft, 2026-08-18)
+- lalandscapelighting[.]com — C2/exfil — verified (Microsoft, 2026-08-18)
+- lumenagnet[.]com — C2/exfil — verified (Microsoft, 2026-08-18; GBHackers 재인용)
+- marbellaresales[.]com — C2/exfil — verified (Microsoft, 2026-08-18)
+- miamipcsupport[.]com — C2/exfil — verified (Microsoft, 2026-08-18)
+- moldinspectiondayton[.]com — C2/exfil — verified (Microsoft, 2026-08-18)
+- nailscanai[.]com — C2/exfil — verified (Microsoft, 2026-08-18)
+- newjerseypetsitter[.]com — C2/exfil — verified (Microsoft, 2026-08-18)
+- numericagent[.]com — C2/exfil — verified (Microsoft, 2026-08-18)
+- oaklandwaterdamage[.]com — C2/exfil — verified (Microsoft, 2026-08-18)
+- oklahomawarehousing[.]com — C2/exfil, "claude1" 빌드 연관 서술(미검증) — verified (Microsoft, 2026-08-18)
+- olympiapetemergency[.]com — C2/exfil — verified (Microsoft, 2026-08-18)
+- peaecagent[.]com — C2/exfil — verified (Microsoft, 2026-08-18)
+- plasmaticsystems[.]com — C2/exfil — verified (Microsoft, 2026-08-18)
+- plethorawallet[.]com — C2/exfil — verified (Microsoft, 2026-08-18)
+- premierrentalpurchase[.]com — C2/exfil — verified (Microsoft, 2026-08-18)
+- ricewaterbeauty[.]com — C2/exfil — verified (Microsoft, 2026-08-18)
+- rvieragent[.]com — C2/exfil — verified (Microsoft, 2026-08-18)
+- sandiegotkd[.]com — C2/exfil — verified (Microsoft, 2026-08-18)
+- secueragent[.]com — C2/exfil — verified (Microsoft, 2026-08-18)
+- shiledagent[.]com — C2/exfil — verified (Microsoft, 2026-08-18)
+- syracusefertilitycenter[.]com — C2/exfil — verified (Microsoft, 2026-08-18)
+- vastbets[.]com — C2/exfil — verified (Microsoft, 2026-08-18)
+- wvaeagent[.]com — C2/exfil — verified (Microsoft, 2026-08-18)
 
-(신규 추가 없음 — 전체 목록은 `blocklists/domains.txt` 참조)
-
-## 파일 해시 (5, 전부 미검증 — 상세는 `hashes/sha256.txt` 참조)
+## 파일 해시 (5, 전부 미검증)
 ### SHA-256
-- 변경 없음. 신규 해시 미확인.
+- 173ff5ede7c28163ceaa9440de8a02cef26295f8be06b6b0f90b0a4284471bc2 — Mach-O 페이로드 "devupdatesuite-helper"(MacSync 추정) — unverified
+- 1abf943e97356e07bde23663da544e7c106afc19827a2106361a52035737de43 — 트로이목마화 Ledger Live 앱(크립토 지갑) — unverified
+- 2728a7d444cd65550f652a8c66eaced0fe6d0389161f86393ab73da8f446a362 — Stage 2 zsh 로더(MacSync 추정) — unverified
+- b591bfbab57cc69ce985fbc426002ef00826605257de0547f20ebcfecc3724c2 — DMG 설치 이미지(MacSync 추정) — unverified
+- bd348a40261aa2d95566ccdc4e6f304ff25aa97d34e5c713c77c937583ad04f0 — MacSync Stealer v1.1.2 드로퍼(빌드 태그 "claude1") — unverified
 
 ## 호스트 IOC · 행위 (누적)
-- 변경 없음. 전체 목록은 `host-iocs.md` 참조 (seed 경로/명령 + Microsoft verified URI/HTTP 패턴 + 다수의 미검증 맥락 서술, 68일 연속 안정).
+- `~/Library/Application Support/.com.apple.airport/` 등 경로, `xattr -rd com.apple.quarantine`, `codesign --force --sign -`, `open -g -j -n -a --args`, `--user-data-dir=<...cksync...>`, `/tmp/sync*`, `/tmp/osalogging.zip`, `/curl/`·`/dynamic?txd=`·`/gate?buildtxd=` URI 패턴, PUT `--data-binary` 업로드, `api-key` 헤더(4개 확인된 C2 도메인에서 공유, 빌드 토큰은 배포마다 회전) 등 — 상세는 `host-iocs.md` 참조 (seed/verified 혼합, 누적)
 
 ## 이번 실행 변경사항
 - 신규 인프라: 없음
 - 신규 해시: 없음
 - 승격(미검증→검증): 없음
 - 폐기(sinkhole/takedown): 없음
-- 신규 보고서: 없음 (Microsoft 1차 출처 68일 연속 동일 내용 재확인; ThreatFox·Beelzebub 68일 연속 DNS 차단; 신규 시도 5건(Huntress, GBHackers, CloudSEK, CIS, Microsoft TechCommunity — 모두 가짜 Claude 설치 + MacSync 직접 관련 보도로 WebSearch에서 재식별) 전부 DNS 조회 실패, 전부 기존에 이미 차단 이력이 있던 도메인)
+- 신규 보고서: 없음 (신규 시도 2건 — catonetworks.com, infosecurity-magazine.com — 모두 DNS 차단)
 
 ## 대응 권고 (참고 — 고정 내용, 자문 내용이 바뀔 때만 갱신)
 - 감염 의심 단말 네트워크 격리
@@ -81,16 +113,11 @@ wvaeagent.com
 
 ### IP blocklist (un-defanged, one per line)
 ```
-(없음 — 검증된 IP 없음)
+(없음)
 ```
 
 ## 출처
-- [Hunting MacSync Stealer infrastructure through behavioral pivots](https://www.microsoft.com/en-us/security/blog/2026/08/18/hunting-macsync-stealer-infrastructure-through-behavioral-pivots/) — 2026-08-18 — fetched
-- [ThreatFox IOC 1893641](https://threatfox.abuse.ch/ioc/1893641/) — — blocked (DNS, 68일 연속)
-- [Beelzebub — MacSync Stealer fake Claude Code Google Ads](https://beelzebub.ai/blog/macsync-stealer-fake-claude-code-google-ads/) — — blocked (DNS, 68일 연속)
-- [Huntress — Fake Claude Install Guide Leads to MacSync Stealer and RAT](https://www.huntress.com/blog/macsync-stealer-rat-reverse-engineering) — — blocked (DNS, 재시도)
-- [GBHackers — MacSync Stealer Uses 30 Rotating Domains](https://gbhackers.com/macsync-stealer-uses-30-rotating-domains/amp/) — — blocked (DNS, 재시도)
-- [CloudSEK — MacSync Stealer SEO poisoning and ClickFix based macOS malware delivery chain](https://www.cloudsek.com/blog/macsync-stealer-seo-poisoning-and-clickfix-based-macos-malware-delivery-chain) — — blocked (DNS, 재시도)
-- [CIS — MacSync Stealer Campaign Impacting U.S. SLTT macOS Users](https://www.cisecurity.org/insights/blog/macsync-stealer-campaign-impacting-us-sltt-macos-users) — — blocked (DNS, 재시도)
-- [Microsoft Tech Community — Hunting Infostealers - macOS Threats](https://techcommunity.microsoft.com/blog/microsoftsecurityexperts/hunting-infostealers---macos-threats/4494435) — — blocked (DNS, 재시도)
+- [Hunting MacSync Stealer Infrastructure Through Behavioral Pivots](https://www.microsoft.com/en-us/security/blog/2026/08/18/hunting-macsync-stealer-infrastructure-through-behavioral-pivots/) — 2026-08-18 — fetched
+- [ThreatFox IOC 1893641](https://threatfox.abuse.ch/ioc/1893641/) — — blocked
+- [Beelzebub: MacSync Stealer fake Claude Code Google Ads](https://beelzebub.ai/blog/macsync-stealer-fake-claude-code-google-ads/) — — blocked
 - FSEC(금융보안원) 2026-09 보안 권고 — 2026-09 — seed(advisory)
