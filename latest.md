@@ -1,9 +1,9 @@
-# MacSync Stealer (ClickFix macOS) Snapshot — 2026-12-23 UTC
+# MacSync Stealer (ClickFix macOS) Snapshot — 2026-12-24 UTC
 
 ## 수집 상태
-- 지정 출처 접근성: Microsoft — fetched, ThreatFox — blocked, Beelzebub — blocked
+- 지정 출처 접근성: Microsoft — fetched, ThreatFox — blocked (DNS 조회 실패), Beelzebub — blocked (DNS 조회 실패)
 - 추가 페치 성공: 없음
-- 추가 페치 차단: catonetworks.com, infosecurity-magazine.com (신규 시도, 둘 다 DNS 조회 실패)
+- 추가 페치 차단: huntress.com, cloudsek.com, techcommunity.microsoft.com, cisecurity.org, gbhackers.com (5건, 모두 DNS 조회 실패 — 샌드박스 네트워크 정책상 미허용 도메인으로 추정)
 - seed: 다수(호스트 IOC/행위) / 검증: 31 도메인 + 다수 URI/HTTP 패턴 / 미검증: 15 도메인 · 2 IP · 5 해시
 
 ## 캐페인 개요
@@ -66,7 +66,7 @@
 - 신규 해시: 없음
 - 승격(미검증→검증): 없음
 - 폐기(sinkhole/takedown): 없음
-- 신규 보고서: 없음 (신규 시도 2건 — catonetworks.com, infosecurity-magazine.com — 모두 DNS 차단)
+- 신규 보고서: 없음 — WebSearch로 Huntress("Fake Claude Install Guide Leads to MacSync Stealer and RAT"), CloudSEK(SEO 포이즈닝·ClickFix 전달 체인), Microsoft TechCommunity(macOS 인포스틸러 헌팅), CIS Security(SLTT 캠페인), GBHackers(30개 회전 도메인) 등 유망 후보를 발견했으나 5건 모두 WebFetch 시 DNS 조회 실패(샌드박스 네트워크 정책상 미허용 추정)로 원문 확인 불가. Microsoft 원 출처는 재접근 성공했으나 기존 31개 도메인 외 신규 내용 없음(IP·해시·지속성 메커니즘 언급 없음, 동일).
 
 ## 대응 권고 (참고 — 고정 내용, 자문 내용이 바뀔 때만 갱신)
 - 감염 의심 단말 네트워크 격리
@@ -118,6 +118,11 @@ wvaeagent.com
 
 ## 출처
 - [Hunting MacSync Stealer Infrastructure Through Behavioral Pivots](https://www.microsoft.com/en-us/security/blog/2026/08/18/hunting-macsync-stealer-infrastructure-through-behavioral-pivots/) — 2026-08-18 — fetched
-- [ThreatFox IOC 1893641](https://threatfox.abuse.ch/ioc/1893641/) — — blocked
-- [Beelzebub: MacSync Stealer fake Claude Code Google Ads](https://beelzebub.ai/blog/macsync-stealer-fake-claude-code-google-ads/) — — blocked
+- [ThreatFox IOC 1893641](https://threatfox.abuse.ch/ioc/1893641/) — — blocked (DNS 조회 실패)
+- [Beelzebub: MacSync Stealer fake Claude Code Google Ads](https://beelzebub.ai/blog/macsync-stealer-fake-claude-code-google-ads/) — — blocked (DNS 조회 실패)
+- Huntress: Fake Claude Install Guide Leads to MacSync Stealer and RAT — — blocked (DNS 조회 실패, 시도만)
+- CloudSEK: MacSync Stealer SEO Poisoning and ClickFix Based macOS Malware Delivery Chain — — blocked (DNS 조회 실패, 시도만)
+- Microsoft TechCommunity: Hunting Infostealers - macOS Threats — — blocked (DNS 조회 실패, 시도만)
+- CIS Security: MacSync Stealer Campaign Impacting U.S. SLTT macOS Users — — blocked (DNS 조회 실패, 시도만)
+- GBHackers: MacSync Stealer Uses 30 Rotating Domains — — blocked (DNS 조회 실패, 시도만)
 - FSEC(금융보안원) 2026-09 보안 권고 — 2026-09 — seed(advisory)
