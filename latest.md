@@ -1,12 +1,12 @@
-# MacSync Stealer (ClickFix macOS) Snapshot — 2026-12-25 UTC
+# MacSync Stealer (ClickFix macOS) Snapshot — 2026-12-26 UTC
 
 ## 수집 상태
 - 지정 출처 접근성: Microsoft — fetched, ThreatFox — blocked (DNS 조회 실패), Beelzebub — blocked (DNS 조회 실패)
 - 추가 페치 성공: 없음
-- 추가 페치 차단: www.rapid7.com, www.bitdefender.com, www.malwarebytes.com (3건, 모두 DNS 조회 실패 — 샌드박스 네트워크 정책상 미허용 도메인으로 추정, 기존에도 반복 차단 확인된 도메인)
+- 추가 페치 차단: www.kaspersky.com (2건, 신규 차단 확인 — `/blog/macos-clickfix-attack`, `/about/press-releases/kaspersky-discovers-a-new-version-of-macsync-malware...`)
 - seed: 다수(호스트 IOC/행위) / 검증: 31 도메인 + 다수 URI/HTTP 패턴 / 미검증: 15 도메인 · 2 IP · 5 해시
 
-## 캐페인 개요
+## 캠페인 개요
 가짜 Claude Desktop/Claude Code 설치 페이지(검색광고)를 통한 ClickFix 기법으로 사용자가 터미널에 명령을 직접 붙여넣게 유도하고, 아키텍처에 맞는 악성 Mach-O를 다운로드·실행. MacSync 모듈이 Chromium계·Firefox·Safari 쿠키·프로파일을 수집해 외부로 유출. 탈취된 세션 쿠키로 기존 로그인 재사용 가능.
 
 ## 공격 체인
@@ -66,7 +66,7 @@
 - 신규 해시: 없음
 - 승격(미검증→검증): 없음
 - 폐기(sinkhole/takedown): 없음
-- 신규 보고서: 없음 — Microsoft 1차 출처 재페치 성공, 기존 검증 도메인 31건 및 URI/HTTP 패턴 100% 동일(70일 연속 안정). ThreatFox·Beelzebub은 70일 연속 DNS 차단. 신규로 시도한 www.rapid7.com("VE ClickFix Phishing Campaign Fake Claude Installer"), www.bitdefender.com("Windows and macOS Malware Spreads via Fake Claude Code Google Ads"), www.malwarebytes.com("Fake Claude search results lure Mac users into ClickFix attack") 3건 모두 직접 URL 특정 시도했으나 DNS 조회 실패(기존에도 반복 차단 이력 있는 도메인). WebSearch 5건(MacSync IOC 12월, ClickFix 가짜 Claude 설치, Mach-O 구글광고, cksyncd 지속성, 세션쿠키 탈취)에서도 기존 기록(Huntress MacSync Stealer/RAT, CISecurity SLTT, GBHackers 30+ 회전 도메인, SOC Prime 회전 C2, Trend Micro InstallFix/claude.ai 공유채팅, Rapid7/Bitdefender/CloudSek/Malwarebytes/Ahnlab/Notebookcheck/Seqrite 가짜 Claude 설치 페이지 재인용, Jamf CloudSyncD·Netskope AppleScript 캠페인(무관 패밀리), Sophos ChatGPT Atlas 유인 3캠페인·Cato Networks 가짜 OpenAI Codex(별개 사칭 대상, AMOS 중첩))의 재인용만 확인 — 본 캠페인에 새로 귀속되는 IOC 없음, 조용한 날.
+- 신규 보고서: 없음 — Microsoft 1차 출처 재페치 성공, 기존 검증 도메인 31건 및 URI/HTTP 패턴 100% 동일(71일 연속 안정). ThreatFox·Beelzebub은 71일 연속 DNS 차단. 신규로 시도한 www.kaspersky.com(`/blog/macos-clickfix-attack`, `/about/press-releases/kaspersky-discovers-a-new-version-of-macsync-malware...`) 2건 모두 DNS 조회 실패(신규 차단 도메인으로 확인). WebSearch 5건(MacSync IOC 12월, ClickFix 가짜 Claude 설치, Mach-O 구글광고, cksyncd 지속성, 세션쿠키 탈취)에서도 기존 기록(Huntress MacSync Stealer/RAT, CISecurity SLTT, GBHackers 30+ 회전 도메인, SOC Prime 회전 C2, Trend Micro InstallFix/claude.ai 공유채팅, Rapid7/Bitdefender/CloudSek/Malwarebytes/Ahnlab/Notebookcheck/Seqrite 가짜 Claude 설치 페이지 재인용, Jamf CloudSyncD·Netskope AppleScript 캠페인(무관 패밀리), Sophos ChatGPT Atlas 유인 3캠페인·Cato Networks 가짜 OpenAI Codex(별개 사칭 대상, AMOS 중첩), CSOonline·Hexnode 재인용)의 재인용만 확인 — 본 캠페인에 새로 귀속되는 IOC 없음, 조용한 날.
 
 ## 대응 권고 (참고 — 고정 내용, 자문 내용이 바뀔 때만 갱신)
 - 감염 의심 단말 네트워크 격리
@@ -120,7 +120,6 @@ wvaeagent.com
 - [Hunting MacSync Stealer Infrastructure Through Behavioral Pivots](https://www.microsoft.com/en-us/security/blog/2026/08/18/hunting-macsync-stealer-infrastructure-through-behavioral-pivots/) — 2026-08-18 — fetched
 - [ThreatFox IOC 1893641](https://threatfox.abuse.ch/ioc/1893641/) — — blocked (DNS 조회 실패)
 - [Beelzebub: MacSync Stealer fake Claude Code Google Ads](https://beelzebub.ai/blog/macsync-stealer-fake-claude-code-google-ads/) — — blocked (DNS 조회 실패)
-- Rapid7: VE ClickFix Phishing Campaign Fake Claude Installer — — blocked (DNS 조회 실패)
-- Bitdefender: Windows and macOS Malware Spreads via Fake "Claude Code" Google Ads — — blocked (DNS 조회 실패)
-- Malwarebytes: Fake Claude search results lure Mac users into ClickFix attack — — blocked (DNS 조회 실패)
+- Kaspersky: ClickFix on macOS (blog) — — blocked (DNS 조회 실패)
+- Kaspersky: MacSync new version press release — — blocked (DNS 조회 실패)
 - FSEC(금융보안원) 2026-09 보안 권고 — 2026-09 — seed(advisory)
