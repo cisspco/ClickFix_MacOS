@@ -1,9 +1,9 @@
-# MacSync Stealer (ClickFix macOS) Snapshot — 2026-12-26 UTC
+# MacSync Stealer (ClickFix macOS) Snapshot — 2026-12-27 UTC
 
 ## 수집 상태
 - 지정 출처 접근성: Microsoft — fetched, ThreatFox — blocked (DNS 조회 실패), Beelzebub — blocked (DNS 조회 실패)
 - 추가 페치 성공: 없음
-- 추가 페치 차단: www.kaspersky.com (2건, 신규 차단 확인 — `/blog/macos-clickfix-attack`, `/about/press-releases/kaspersky-discovers-a-new-version-of-macsync-malware...`)
+- 추가 페치 차단: www.kaspersky.com (`/blog/macos-clickfix-attack` — 신규 URL, 기존 `/about/press-releases/...` 와 별개 경로), www.csoonline.com (`/article/4210464/new-macos-malware-turns-stolen-browsers-into-attacker-controlled-sessions.html` — 신규 URL)
 - seed: 다수(호스트 IOC/행위) / 검증: 31 도메인 + 다수 URI/HTTP 패턴 / 미검증: 15 도메인 · 2 IP · 5 해시
 
 ## 캠페인 개요
@@ -50,7 +50,13 @@
 - vastbets[.]com — C2/exfil — verified (Microsoft, 2026-08-18)
 - wvaeagent[.]com — C2/exfil — verified (Microsoft, 2026-08-18)
 
-## 파일 해시 (5, 전부 미검증)
+## 공격자 인프라 후보 — 미검증 (차단 금지) (15)
+- agenticsora[.]com, arkypc[.]com, claude-desk-code[.]com, cladesktop-apps[.]com, cladesktop.gitlab[.]io, focusgroovy[.]com, houstongaragedoorinstallers[.]com, jacksonvillemma[.]com, lake-90[.]com, malwareaudit[.]com, profitnow[.]io, slack.apple03cloudstore[.]com, streamyard.appstore.com[.]mx, toria[.]app, warpcast[.]asia — ⚠️ (미검증, 상세는 `host-iocs.md` 참조)
+
+## IP (미검증, 차단 금지) (2)
+- 193.29.224[.]151, 45.94.47[.]204 — ⚠️ (미검증)
+
+## 파일 해시 (5)
 ### SHA-256
 - 173ff5ede7c28163ceaa9440de8a02cef26295f8be06b6b0f90b0a4284471bc2 — Mach-O 페이로드 "devupdatesuite-helper"(MacSync 추정) — unverified
 - 1abf943e97356e07bde23663da544e7c106afc19827a2106361a52035737de43 — 트로이목마화 Ledger Live 앱(크립토 지갑) — unverified
@@ -66,11 +72,11 @@
 - 신규 해시: 없음
 - 승격(미검증→검증): 없음
 - 폐기(sinkhole/takedown): 없음
-- 신규 보고서: 없음 — Microsoft 1차 출처 재페치 성공, 기존 검증 도메인 31건 및 URI/HTTP 패턴 100% 동일(71일 연속 안정). ThreatFox·Beelzebub은 71일 연속 DNS 차단. 신규로 시도한 www.kaspersky.com(`/blog/macos-clickfix-attack`, `/about/press-releases/kaspersky-discovers-a-new-version-of-macsync-malware...`) 2건 모두 DNS 조회 실패(신규 차단 도메인으로 확인). WebSearch 5건(MacSync IOC 12월, ClickFix 가짜 Claude 설치, Mach-O 구글광고, cksyncd 지속성, 세션쿠키 탈취)에서도 기존 기록(Huntress MacSync Stealer/RAT, CISecurity SLTT, GBHackers 30+ 회전 도메인, SOC Prime 회전 C2, Trend Micro InstallFix/claude.ai 공유채팅, Rapid7/Bitdefender/CloudSek/Malwarebytes/Ahnlab/Notebookcheck/Seqrite 가짜 Claude 설치 페이지 재인용, Jamf CloudSyncD·Netskope AppleScript 캠페인(무관 패밀리), Sophos ChatGPT Atlas 유인 3캠페인·Cato Networks 가짜 OpenAI Codex(별개 사칭 대상, AMOS 중첩), CSOonline·Hexnode 재인용)의 재인용만 확인 — 본 캠페인에 새로 귀속되는 IOC 없음, 조용한 날.
+- 신규 보고서: 없음 — Microsoft 1차 출처 재페치 성공, 기존 검증 도메인 31건 및 URI/HTTP 패턴(`/curl/`, `/dynamic?txd=`, `/gate?buildtxd=`, PUT `--data-binary`, `api-key` 헤더, macOS User-Agent, `upload_id`/`chunk_index`/`total_chunks`) 100% 동일(72일 연속 안정). ThreatFox·Beelzebub은 72일 연속 DNS 조회 실패(차단). 신규로 시도한 www.kaspersky.com(`/blog/macos-clickfix-attack` — "ClickFix on macOS: how Apple users are being scammed" 제목, Claude/MacSync 직접 연관 여부 미확인 상태로 원문 미확보) 및 www.csoonline.com(`/article/4210464/...` — "새 macOS 악성코드가 탈취한 브라우저를 공격자 통제 세션으로 전환" 제목, 세션 쿠키 재사용 세부사항 기대) 2건 모두 DNS 조회 실패 — 신규 차단 도메인 목록에 추가. WebSearch 5건(MacSync IOC 12월, ClickFix 가짜 Claude 설치, Mach-O 구글광고, cksyncd 지속성, 세션쿠키 탈취)에서도 기존 기록(Huntress MacSync Stealer/RAT, CISecurity SLTT, GBHackers 30+ 회전 도메인, SOC Prime 회전 C2(다국어 재게시), Kaspersky 신버전 보도자료, Rapid7/Bitdefender/CloudSek/Trend Micro/Malwarebytes/Ahnlab/Notebookcheck/Seqrite 가짜 Claude 설치 페이지 재인용, BleepingComputer "Bing ads→SectopRAT"(Windows측 추정), Gen Digital claude.ai 자체 호스팅 가이드·SectopRAT, Jamf CloudSyncD·Netskope AppleScript/AmnesiaStealer(무관 패밀리), Sophos ChatGPT Atlas 유인 3캠페인·Cato Networks 가짜 OpenAI Codex(별개 사칭 대상, AMOS 중첩))의 재인용만 확인 — 본 캠페인(가짜 Claude 설치 + MacSync)에 새로 귀속되는 도메인·IP·해시 없음 — 조용한 날(quiet day), 72일 연속 안정.
 
 ## 대응 권고 (참고 — 고정 내용, 자문 내용이 바뀔 때만 갱신)
 - 감염 의심 단말 네트워크 격리
-- 브라우저 종료 후 서버측 세션·토큰 강제 무효화
+- 브라우저 종료 후 서버측 세션·토큰 강제 무효화 (비밀번호 변경/MFA 활성화만으로는 이미 탈취된 세션 쿠키가 무효화되지 않음)
 - 비밀번호 재설정, 필요 시 OAuth 토큰·앱 비밀번호 폐기
 - 최근 로그인 기록에서 비정상 IP·지역·기기 접속 점검
 
@@ -120,6 +126,6 @@ wvaeagent.com
 - [Hunting MacSync Stealer Infrastructure Through Behavioral Pivots](https://www.microsoft.com/en-us/security/blog/2026/08/18/hunting-macsync-stealer-infrastructure-through-behavioral-pivots/) — 2026-08-18 — fetched
 - [ThreatFox IOC 1893641](https://threatfox.abuse.ch/ioc/1893641/) — — blocked (DNS 조회 실패)
 - [Beelzebub: MacSync Stealer fake Claude Code Google Ads](https://beelzebub.ai/blog/macsync-stealer-fake-claude-code-google-ads/) — — blocked (DNS 조회 실패)
-- Kaspersky: ClickFix on macOS (blog) — — blocked (DNS 조회 실패)
-- Kaspersky: MacSync new version press release — — blocked (DNS 조회 실패)
+- Kaspersky: ClickFix on macOS (blog/macos-clickfix-attack) — — blocked (DNS 조회 실패)
+- CSOonline: New macOS malware turns stolen browsers into attacker-controlled sessions — — blocked (DNS 조회 실패)
 - FSEC(금융보안원) 2026-09 보안 권고 — 2026-09 — seed(advisory)
