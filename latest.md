@@ -1,9 +1,9 @@
-# MacSync Stealer (ClickFix macOS) Snapshot — 2026-12-27 UTC
+# MacSync Stealer (ClickFix macOS) Snapshot — 2026-12-28 UTC
 
 ## 수집 상태
 - 지정 출처 접근성: Microsoft — fetched, ThreatFox — blocked (DNS 조회 실패), Beelzebub — blocked (DNS 조회 실패)
 - 추가 페치 성공: 없음
-- 추가 페치 차단: www.kaspersky.com (`/blog/macos-clickfix-attack` — 신규 URL, 기존 `/about/press-releases/...` 와 별개 경로), www.csoonline.com (`/article/4210464/new-macos-malware-turns-stolen-browsers-into-attacker-controlled-sessions.html` — 신규 URL)
+- 추가 페치 차단: www.huntress.com (`/blog/macsync-stealer-rat-reverse-engineering` — 재시도), www.cisecurity.org (`/insights/blog/macsync-stealer-campaign-impacting-us-sltt-macos-users` — 재시도), www.csoonline.com (`/article/4210464/...` — 재시도), www.kaspersky.com (`/blog/macos-clickfix-attack` — 재시도), www.theregister.com (`/2026/04/21/macos_clickfix_attacks_deliver_applescript/` — 신규 시도, AppleScript 계열 별개 캠페인 확인용)
 - seed: 다수(호스트 IOC/행위) / 검증: 31 도메인 + 다수 URI/HTTP 패턴 / 미검증: 15 도메인 · 2 IP · 5 해시
 
 ## 캠페인 개요
@@ -72,7 +72,7 @@
 - 신규 해시: 없음
 - 승격(미검증→검증): 없음
 - 폐기(sinkhole/takedown): 없음
-- 신규 보고서: 없음 — Microsoft 1차 출처 재페치 성공, 기존 검증 도메인 31건 및 URI/HTTP 패턴(`/curl/`, `/dynamic?txd=`, `/gate?buildtxd=`, PUT `--data-binary`, `api-key` 헤더, macOS User-Agent, `upload_id`/`chunk_index`/`total_chunks`) 100% 동일(72일 연속 안정). ThreatFox·Beelzebub은 72일 연속 DNS 조회 실패(차단). 신규로 시도한 www.kaspersky.com(`/blog/macos-clickfix-attack` — "ClickFix on macOS: how Apple users are being scammed" 제목, Claude/MacSync 직접 연관 여부 미확인 상태로 원문 미확보) 및 www.csoonline.com(`/article/4210464/...` — "새 macOS 악성코드가 탈취한 브라우저를 공격자 통제 세션으로 전환" 제목, 세션 쿠키 재사용 세부사항 기대) 2건 모두 DNS 조회 실패 — 신규 차단 도메인 목록에 추가. WebSearch 5건(MacSync IOC 12월, ClickFix 가짜 Claude 설치, Mach-O 구글광고, cksyncd 지속성, 세션쿠키 탈취)에서도 기존 기록(Huntress MacSync Stealer/RAT, CISecurity SLTT, GBHackers 30+ 회전 도메인, SOC Prime 회전 C2(다국어 재게시), Kaspersky 신버전 보도자료, Rapid7/Bitdefender/CloudSek/Trend Micro/Malwarebytes/Ahnlab/Notebookcheck/Seqrite 가짜 Claude 설치 페이지 재인용, BleepingComputer "Bing ads→SectopRAT"(Windows측 추정), Gen Digital claude.ai 자체 호스팅 가이드·SectopRAT, Jamf CloudSyncD·Netskope AppleScript/AmnesiaStealer(무관 패밀리), Sophos ChatGPT Atlas 유인 3캠페인·Cato Networks 가짜 OpenAI Codex(별개 사칭 대상, AMOS 중첩))의 재인용만 확인 — 본 캠페인(가짜 Claude 설치 + MacSync)에 새로 귀속되는 도메인·IP·해시 없음 — 조용한 날(quiet day), 72일 연속 안정.
+- 신규 보고서: 없음 — Microsoft 1차 출처 재페치 성공, 기존 검증 도메인 31건 및 URI/HTTP 패턴(`/curl/`, `/dynamic?txd=`, `/gate?buildtxd=`, PUT `--data-binary`, `-kfsSL`, `-k -s --max-time 30`, `-w %{http_code}`, `api-key` 헤더, macOS User-Agent, `upload_id`/`chunk_index`/`total_chunks`, 스테이징 `/tmp/sync*`·`/tmp/osalogging.zip`, osascript/zsh/base64/gunzip/cp/rm/mkdir/killall 실행 체인) 100% 동일(73일 연속 안정). ThreatFox·Beelzebub은 73일 연속 DNS 조회 실패(차단). 신규/재시도한 www.huntress.com, www.cisecurity.org, www.csoonline.com, www.kaspersky.com, www.theregister.com 5건 모두 DNS 조회 실패 — 전부 기존에 이미 차단 이력이 있던 도메인(신규 차단 도메인 추가 없음). WebSearch 5건(MacSync IOC 12월, ClickFix 가짜 Claude 설치, Mach-O 구글광고, cksyncd 지속성, 세션쿠키 탈취)에서도 기존 기록(Huntress MacSync Stealer/RAT, CISecurity SLTT, GBHackers 30+ 회전 도메인·Finder 위장 LaunchAgent/.zshrc/Git hooks 지속성, SOC Prime 회전 C2, Kaspersky 신버전, Rapid7/Bitdefender/CloudSek/Trend Micro/Malwarebytes/Ahnlab/Notebookcheck/Seqrite 가짜 Claude 설치 페이지 재인용, BleepingComputer "Bing ads→SectopRAT"(Windows측 추정), Gen Digital claude.ai 자체 호스팅 가이드·SectopRAT, csoonline.com 세션 탈취 재인용, Jamf CloudSyncD·Netskope AppleScript/AmnesiaStealer(무관 패밀리), Sophos ChatGPT Atlas 유인 3캠페인·Cato Networks 가짜 OpenAI Codex(별개 사칭 대상, AMOS 중첩))의 재인용만 확인 — 본 캠페인(가짜 Claude 설치 + MacSync)에 새로 귀속되는 도메인·IP·해시 없음 — 조용한 날(quiet day), 73일 연속 안정.
 
 ## 대응 권고 (참고 — 고정 내용, 자문 내용이 바뀔 때만 갱신)
 - 감염 의심 단말 네트워크 격리
@@ -126,6 +126,9 @@ wvaeagent.com
 - [Hunting MacSync Stealer Infrastructure Through Behavioral Pivots](https://www.microsoft.com/en-us/security/blog/2026/08/18/hunting-macsync-stealer-infrastructure-through-behavioral-pivots/) — 2026-08-18 — fetched
 - [ThreatFox IOC 1893641](https://threatfox.abuse.ch/ioc/1893641/) — — blocked (DNS 조회 실패)
 - [Beelzebub: MacSync Stealer fake Claude Code Google Ads](https://beelzebub.ai/blog/macsync-stealer-fake-claude-code-google-ads/) — — blocked (DNS 조회 실패)
-- Kaspersky: ClickFix on macOS (blog/macos-clickfix-attack) — — blocked (DNS 조회 실패)
+- Huntress: Fake Claude Install Guide Leads to MacSync Stealer and RAT (blog/macsync-stealer-rat-reverse-engineering) — — blocked (DNS 조회 실패)
+- CIS: MacSync Stealer Campaign Impacting U.S. SLTT macOS Users — — blocked (DNS 조회 실패)
 - CSOonline: New macOS malware turns stolen browsers into attacker-controlled sessions — — blocked (DNS 조회 실패)
+- Kaspersky: ClickFix on macOS (blog/macos-clickfix-attack) — — blocked (DNS 조회 실패)
+- The Register: macOS ClickFix attacks deliver AppleScript (2026-04-21) — — blocked (DNS 조회 실패)
 - FSEC(금융보안원) 2026-09 보안 권고 — 2026-09 — seed(advisory)
